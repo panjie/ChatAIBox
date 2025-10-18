@@ -1,41 +1,48 @@
 # ChatAIBox Desktop Client
 
-This project provides a desktop chat application that can connect to multiple AI providers, with initial support for Azure OpenAI services.
+This project provides a desktop chat application capable of connecting to multiple AI providers, with built-in support for Azure OpenAI and DeepSeek. The desktop wrapper now uses [Tauri](https://tauri.app/) for its native shell instead of Electron.
+
+## Prerequisites
+
+- Install [Rust](https://www.rust-lang.org/tools/install) with `rustup` (ensure the `wasm32-unknown-unknown` target is available).
+- Install Node.js and npm for managing the renderer assets.
+- Install the Tauri CLI (`cargo install tauri-cli` or `npm install -D @tauri-apps/cli`).
 
 ## Getting Started
 
-1. Install dependencies:
+1. Install JavaScript dependencies (this also wires in the Tauri CLI if it is managed through npm):
+
    ```bash
    npm install
    ```
 
 2. Start the application in development mode:
+
    ```bash
    npm run dev
    ```
 
-## Building Windows Binaries
+   Tauri will boot a native window that serves the static assets from `src/renderer/`.
 
-The project uses [`electron-builder`](https://www.electron.build/) to package binaries.
+## Building Native Binaries
 
-1. Ensure you have installed the optional dependencies, including Electron and electron-builder. If your environment blocks direct downloads, configure the [`ELECTRON_MIRROR`](https://www.electron.build/configuration/configuration#downloadoptions) or [`ELECTRON_BUILDER_BINARIES_MIRROR`](https://www.electron.build/configuration/configuration#build) environment variables, or download the packages manually before running the build.
+Tauri packages the application for each target platform:
 
-2. Generate a distributable Windows installer:
-   ```bash
-   npm run build:win
-   ```
-   The output will be written to the `dist/` directory (for example, `ChatAIBox Setup x.y.z.exe`).
+```bash
+npm run build
+```
 
-3. (Optional) Produce an unpacked directory for inspection:
-   ```bash
-   npm run package
-   ```
-   This writes the unpacked app contents into `dist/` without creating an installer.
+Artifacts (for example `.msi`, `.dmg`, `.AppImage`) are written to `src-tauri/target/release/bundle/`.
 
 ## Project Structure
 
-- `src/main/`: Electron main process, preload script, and service connectors.
-- `src/renderer/`: Renderer process UI, localization, and styling assets.
+- `src/renderer/`: Static UI, localization, and styling assets.
+- `src/renderer/bridge.js`: Thin bridge exposing the Tauri commands to the renderer (`window.chatAIBox`).
+- `src-tauri/`: Rust backend, Tauri configuration, and build metadata.
+
+## Desktop Bridge
+
+The Tauri backend exposes commands for chat completions (`ai_send_message`) and OS dialogs (`app_show_open_dialog`). DeepSeek requests use the public REST endpoint at `https://api.deepseek.com/v1/chat/completions`, while Azure requests continue to target the configured deployment URL. The renderer calls these through `window.chatAIBox`, so the UI code remains compatible with the previous Electron preload contract.
 
 ## License
 

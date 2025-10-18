@@ -2,44 +2,15 @@
   "name": "chataibox",
   "version": "0.1.0",
   "description": "Cross-platform desktop chat client for multiple AI services",
-  "main": "src/main/main.js",
   "scripts": {
-    "start": "electron .",
-    "dev": "electron .",
-    "build:win": "electron-builder --win --x64",
-    "package": "electron-builder --dir"
+    "dev": "tauri dev",
+    "build": "tauri build"
   },
   "author": "",
   "license": "MIT",
   "dependencies": {
   },
   "devDependencies": {
-  },
-  "optionalDependencies": {
-    "electron": "26.3.0",
-    "electron-builder": "24.6.3"
-  },
-  "build": {
-    "appId": "com.chataibox.desktop",
-    "productName": "ChatAIBox",
-    "files": [
-      "src/main/**/*",
-      "src/renderer/**/*",
-      "package.json"
-    ],
-    "directories": {
-      "buildResources": "build"
-    },
-    "asar": true,
-    "win": {
-      "target": [
-        {
-          "target": "nsis",
-          "arch": [
-            "x64"
-          ]
-        }
-      ]
-    }
+    "@tauri-apps/cli": "^2.0.0"
   }
 }
