@@ -1,16 +1,16 @@
 {
-  "name": "chataibox",
-  "version": "0.1.0",
-  "description": "Cross-platform desktop chat client for multiple AI services",
-  "scripts": {
-    "dev": "tauri dev",
-    "build": "tauri build"
-  },
-  "author": "",
-  "license": "MIT",
-  "dependencies": {
-  },
-  "devDependencies": {
-    "@tauri-apps/cli": "^2.0.0"
-  }
+    "name": "chataibox",
+    "version": "0.1.0",
+    "description": "Cross-platform desktop chat client for multiple AI services",
+    "scripts": {
+        "dev": "tauri dev",
+        "build": "tauri build",
+        "setup:win": "powershell -ExecutionPolicy Bypass -File build/setup.ps1"
+    },
+    "author": "",
+    "license": "MIT",
+    "devDependencies": {
+        "@tauri-apps/cli": "^2.0.0",
+        "png-to-ico": "^3.0.1"
+    }
 }

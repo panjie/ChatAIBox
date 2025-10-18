@@ -1,1 +1,0 @@
-{"rustc":3095256517311566046,"features":"[]","declared_features":"[\"macro\", \"pollster-macro\"]","target":5384305960837894986,"profile":17665183640080672258,"path":7368853091851989102,"deps":[],"local":[{"CheckDepInfo":{"dep_info":"release/.fingerprint/pollster-b235f91b1e484c8e/dep-lib-pollster","checksum":false}}],"rustflags":[],"config":2069994364910194474,"compile_kind":0}

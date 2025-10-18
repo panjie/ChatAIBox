@@ -1,28 +1,32 @@
 {
-  "$schema": "https://schema.tauri.app/config/2",
-  "bundle": {},
-  "build": {
-    "frontendDist": "../src/renderer",
-    "beforeBuildCommand": "",
-    "beforeDevCommand": ""
-  },
-  "productName": "ChatAIBox",
-  "mainBinaryName": "ChatAIBox",
-  "version": "0.1.0",
-  "identifier": "com.chataibox.desktop",
-  "plugins": {},
-  "app": {
-    "withGlobalTauri": true,
-    "windows": [
-      {
-        "label": "main",
-        "title": "ChatAIBox",
-        "width": 1200,
-        "height": 800,
-        "minWidth": 960,
-        "minHeight": 640,
-        "useHttpsScheme": true
-      }
-    ]
-  }
+    "$schema":  "https://schema.tauri.app/config/2",
+    "bundle":  {
+
+               },
+    "build":  {
+                  "frontendDist":  "../src/renderer",
+                  "beforeBuildCommand":  "node src-tauri/scripts/gen-icons.mjs",
+                  "beforeDevCommand":  "node src-tauri/scripts/gen-icons.mjs"
+              },
+    "productName":  "ChatAIBox",
+    "mainBinaryName":  "ChatAIBox",
+    "version":  "0.1.0",
+    "identifier":  "com.chataibox.desktop",
+    "plugins":  {
+
+                },
+    "app":  {
+                "withGlobalTauri":  true,
+                "windows":  [
+                                {
+                                    "label":  "main",
+                                    "title":  "ChatAIBox",
+                                    "width":  1200,
+                                    "height":  800,
+                                    "minWidth":  960,
+                                    "minHeight":  640,
+                                    "useHttpsScheme":  true
+                                }
+                            ]
+            }
 }
