@@ -708,14 +708,34 @@ select.input-field::-ms-expand {
   color: #fca5a5;
 }
 
-.log-modal {
-  width: 640px;
-  max-width: calc(100% - 32px);
+.log-section {
+  margin-top: 32px;
+  border-top: 1px solid var(--color-border);
+  padding-top: 24px;
 }
 
-.log-body {
-  max-height: 420px;
+.log-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.log-section-header h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.log-section-body {
+  max-height: 280px;
   overflow-y: auto;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 16px;
+  background: var(--color-surface);
 }
 
 .log-list {

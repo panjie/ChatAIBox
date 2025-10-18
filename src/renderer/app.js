@@ -39,9 +39,6 @@
   const clearConversationButtonEl = document.getElementById('clear-conversation');
   const addAttachmentButtonEl = document.getElementById('add-attachment');
   const attachmentListEl = document.getElementById('attachment-list');
-  const logsButtonEl = document.getElementById('logs-button');
-  const logsDialogEl = document.getElementById('logs-dialog');
-  const closeLogsButtonEl = document.getElementById('close-logs');
   const clearLogsButtonEl = document.getElementById('clear-logs');
   const logEntriesEl = document.getElementById('log-entries');
   const testConnectionButtonEl = document.getElementById('test-connection');
@@ -377,16 +374,6 @@
       });
   }
 
-  function toggleLogsDialog(open) {
-    if (!logsDialogEl) return;
-    if (open) {
-      renderLogs();
-      logsDialogEl.classList.remove('hidden');
-    } else {
-      logsDialogEl.classList.add('hidden');
-    }
-  }
-
   function applyTestConnectionStatus() {
     if (!testConnectionStatusEl) return;
     testConnectionStatusEl.classList.remove('success', 'error');
@@ -552,8 +539,13 @@
   function populateSessionSettingsDialog() {
     const session = getActiveSession();
     if (!session || !sessionTitleInputEl || !sessionPromptInputEl) return;
+    ensureSessionModel(session);
     sessionTitleInputEl.value = session.manualTitle ? session.title : '';
     sessionPromptInputEl.value = session.systemPrompt || '';
+    if (sessionModelSelectEl) {
+      updateModelOptions();
+      sessionModelSelectEl.value = session.model || '';
+    }
   }
 
   function openSessionSettingsDialog() {
@@ -589,9 +581,15 @@
     }
 
     session.systemPrompt = promptValue;
+    if (sessionModelSelectEl) {
+      const selectedModel = (sessionModelSelectEl.value || '').trim();
+      session.model = selectedModel;
+      ensureSessionModel(session);
+    }
     persistState();
     renderSessions();
     renderConversation();
+    updateModelOptions();
     closeSessionSettingsDialog();
   }
 
@@ -697,6 +695,7 @@
     activeSessionId = sessionId;
     renderSessions();
     renderConversation();
+    updateModelOptions();
   }
 
   function renderSessions() {
@@ -1314,24 +1313,8 @@
     fetchModelsButtonEl.addEventListener('click', handleFetchModels);
   }
 
-  if (logsButtonEl) {
-    logsButtonEl.addEventListener('click', () => toggleLogsDialog(true));
-  }
-
-  if (closeLogsButtonEl) {
-    closeLogsButtonEl.addEventListener('click', () => toggleLogsDialog(false));
-  }
-
   if (clearLogsButtonEl) {
     clearLogsButtonEl.addEventListener('click', clearLogs);
-  }
-
-  if (logsDialogEl) {
-    logsDialogEl.addEventListener('click', (event) => {
-      if (event.target === logsDialogEl) {
-        toggleLogsDialog(false);
-      }
-    });
   }
 
   if (addAttachmentButtonEl) {
